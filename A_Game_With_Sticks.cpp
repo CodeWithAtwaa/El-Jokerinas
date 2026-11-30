@@ -66,6 +66,7 @@ const int MOD = 1e7;
 
 inline void Sokan_El_Leil()
 {
+    // it's work
     int n, m;
     cin >> n >> m;
     if (n == 1 || m == 1)
