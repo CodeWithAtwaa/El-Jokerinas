@@ -16,9 +16,10 @@ using namespace std;
 // ctrl + shift + b
 // f5
 
-// ===================== MACROS ===================== //
 #define rep(i, x, n) for (int i = x; i < (int)(n); i++)
 #define all(vec) vec.begin(), vec.end()
+#define srtl sort(all(vec))
+#define revl reverse(all(vec))
 
 template <typename T>
 ostream &operator<<(ostream &os, vector<T> &v) {
