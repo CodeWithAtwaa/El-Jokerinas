@@ -1,17 +1,25 @@
 #include <omp.h>
 #include <stdio.h>
-
+#include <iostream>
+using namespace std;
 omp_lock_t lock;
-
+int c;
+#pragma omp threadprivate(c)
+int inc_c()
+{
+    c++;
+    return c;
+}
 int main()
 {
-    int lastprivateSum = 5;
-#pragma omp parallel for firstprivate(lastprivateSum) lastprivate(lastprivateSum)
-    for (int i = 0; i < 10; i++)
+#pragma omp parallel
     {
-        lastprivateSum++;
-        printf("lastprivateSum: %d from thread %d\n", lastprivateSum, omp_get_thread_num());
+        cout << inc_c() << endl;
     }
-    printf("Serial lastprivateSum: %d\n", lastprivateSum);
+    cout << "----------------------------" << endl;
+#pragma omp parallel
+    {
+        cout << inc_c() << endl;
+    }
 }
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
