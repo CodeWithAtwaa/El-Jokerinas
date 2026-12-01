@@ -5,13 +5,12 @@ omp_lock_t lock;
 
 int main()
 {
-    int sum = 5;
-#pragma omp parallel shared(sum)
+    int privateSum = 5;
+#pragma omp parallel private(privateSum)
     {
-        sum++; // Race condition: several threads update the same variable
-#pragma omp barrier
-        printf("Sum: %d from thread %d\n", sum, omp_get_thread_num());
+        privateSum++; // Uses an uninitialized private copy
+        printf("privateSum: %d\n", privateSum);
     }
- printf("Serial Sum: %d\n", sum);}
-
+    printf("Serial privateSum: %d\n", privateSum);
+}
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
