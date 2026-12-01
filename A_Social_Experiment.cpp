@@ -68,11 +68,11 @@ void Sokan_El_Leil()
     else if (n == 3)
     {
         cout << 3 << "\n";
-    }else{
-
+    }
+    else
+    {
         cout << (n % 2) << "\n";
     }
-
 }
 
 int main()
