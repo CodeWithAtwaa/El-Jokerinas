@@ -4,32 +4,18 @@
 using namespace std;
 int main()
 {
-    int sum1 = 0;
-#pragma omp parallel num_threads(100)
-    {
-        sum1++;
-    }
-    cout << "sum1 is: " << sum1 << endl;
+const int N = 1000;
+int arr[N];
+for (int i = 0; i < N; i++) arr[i] = 1;
 
-    // ====================
-    int sum2 = 0;
-#pragma omp parallel num_threads(100)
-    {
-#pragma omp critical
-        {
-            sum2++; // SAFE: Only 1 thread enters at a time
-        }
-    }
-    cout << "sum2 is: " << sum2 << endl; // Guaranteed to be 100 (if 100 threads spawn)
-    // ====================
+int sum = 0; // Initialize to identity value (0 for addition)
+omp_set_num_threads(100);
 
-    int sum3 = 0;
-#pragma omp parallel num_threads(100)
-    {
-#pragma omp atomic
-        sum3++; // SAFE: Indivisible hardware memory update
-    }
-    cout << "sum3 is: " << sum3 << endl; // Guaranteed to be 100 (if 100 threads spawn)
+#pragma omp parallel for reduction(+:sum)
+for (int i = 0; i < N; i++) {
+    sum += arr[i]; // Each thread updates its own private copy
+}
+cout << "sum is: " << sum << endl; // Guaranteed to be 1000
 }
 
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
