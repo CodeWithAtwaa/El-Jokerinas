@@ -1,26 +1,24 @@
-#include <bits/stdc++.h>
 #include <omp.h>
+#include <stdio.h>
 
-using namespace std;
-int main()
-{
-    int n = 10;
-    int fib[n + 1];
-    fib[0] = 1;
-    fib[1] = 1;
+omp_lock_t lock;
 
-#pragma omp parallel
+int main() {
+    omp_init_lock(&lock); // 1. Initialize before parallel region
+
+    #pragma omp parallel
     {
-#pragma omp for ordered
-        for (int i = 2; i <= n; i++)
-        {
-#pragma omp ordered
-            {
-                fib[i] = fib[i - 1] + fib[i - 2];
-printf("Fib[%d] = %d\n", i, fib[i]);
-            }
-        }
+        int tid = omp_get_thread_num();
+
+        omp_set_lock(&lock); // 2. Acquire lock (only 1 thread passes at a time)
+        printf("Thread %d entered the critical section\n", tid);
+        printf("Thread %d is executing the critical section\n", tid);
+        printf("Thread %d is exiting the critical section\n", tid);
+        omp_unset_lock(&lock); // 3. Release lock
     }
+
+    omp_destroy_lock(&lock); // 4. Destroy after parallel region
+    return 0;
 }
 
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
