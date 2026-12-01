@@ -4,23 +4,17 @@
 using namespace std;
 int main()
 {
-    int sum = 0;
-#pragma omp parallel num_threads(4)
+#pragma omp parallel
     {
-        #pragma omp atomic
-        sum++; // Race condition
-#pragma omp barrier
-#pragma omp master
+#pragma omp for ordered
+        for (int i = 0; i < 10; i++)
         {
-            printf("sum is %d, printed by thread %d\\n",
-                   sum, omp_get_thread_num());
+#pragma omp ordered
+            {
+                int tid = omp_get_thread_num();
+                printf("Thread %d executing iteration %d\\n", tid, i);
+            }
         }
-#pragma omp barrier
-#pragma omp single
-        {
-            printf("sum is %d, printed by thread %d\\n",
-                   sum, omp_get_thread_num());
-        } // implicit barrier
     }
 }
 
