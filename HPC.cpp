@@ -5,12 +5,13 @@ omp_lock_t lock;
 
 int main()
 {
-    int firstprivateSum = 5;
-#pragma omp parallel firstprivate(firstprivateSum)
+    int lastprivateSum = 5;
+#pragma omp parallel for firstprivate(lastprivateSum) lastprivate(lastprivateSum)
+    for (int i = 0; i < 10; i++)
     {
-        firstprivateSum++;
-        printf("firstprivateSum: %d from thread %d\n", firstprivateSum, omp_get_thread_num());
+        lastprivateSum++;
+        printf("lastprivateSum: %d from thread %d\n", lastprivateSum, omp_get_thread_num());
     }
-    printf("Serial firstprivateSum: %d\n", firstprivateSum);
+    printf("Serial lastprivateSum: %d\n", lastprivateSum);
 }
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
