@@ -21,6 +21,15 @@ int main()
         }
     }
     cout << "sum2 is: " << sum2 << endl; // Guaranteed to be 100 (if 100 threads spawn)
+    // ====================
+
+    int sum3 = 0;
+#pragma omp parallel num_threads(100)
+    {
+#pragma omp atomic
+        sum3++; // SAFE: Indivisible hardware memory update
+    }
+    cout << "sum3 is: " << sum3 << endl; // Guaranteed to be 100 (if 100 threads spawn)
 }
 
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
