@@ -5,12 +5,12 @@ omp_lock_t lock;
 
 int main()
 {
-    int privateSum = 5;
-#pragma omp parallel private(privateSum)
+    int firstprivateSum = 5;
+#pragma omp parallel firstprivate(firstprivateSum)
     {
-        privateSum++; // Uses an uninitialized private copy
-        printf("privateSum: %d\n", privateSum);
+        firstprivateSum++;
+        printf("firstprivateSum: %d from thread %d\n", firstprivateSum, omp_get_thread_num());
     }
-    printf("Serial privateSum: %d\n", privateSum);
+    printf("Serial firstprivateSum: %d\n", firstprivateSum);
 }
 // g++ -fopenmp HPC.cpp -o HPC && "/home/atwaa/ElJokrians/"HPC
