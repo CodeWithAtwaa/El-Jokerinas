@@ -126,5 +126,6 @@ int main(int argc, char* argv[])
 }
 
 // g++ CudaConverterOpenCl.cpp -o CudaConverterOpenCl -lOpenCL && ./CudaConverterOpenCl CUDA.jpg
+// g++ CudaConverterOpenCl.cpp -o CudaConverterOpenCl -lOpenCL && ./CudaConverterOpenCl atwaa.png
 
 // OPENCL.png
