@@ -2,11 +2,7 @@
 #include <cuda_runtime.h>
 
 // GPU Kernel: Runs on the GPU to convert each pixel from RGB to Grayscale
-__global__ void rgbToGray(
-    const unsigned char *d_rgb,
-    unsigned char *d_gray,
-    int W,
-    int H)
+__global__ void rgbToGray(const unsigned char *d_rgb, unsigned char *d_gray, int W, int H)
 {
     int col = blockIdx.x * blockDim.x + threadIdx.x;
     int row = blockIdx.y * blockDim.y + threadIdx.y;
@@ -87,8 +83,6 @@ int main()
     cudaFree(d_gray);
     // ==========================================
 
-    // Print the result of the first pixel to verify it worked
-    // Expected: 0.299*100 + 0.587*150 + 0.114*200 = 140
     std::cout << "First pixel grayscale value: " << static_cast<int>(h_gray[0]) << std::endl;
 
     // Release CPU (Host) memory
@@ -98,9 +92,7 @@ int main()
     return 0;
 }
 
-
 // nvcc CUDA.cu -o CUDA && ./CUDA
-
 
 // عشان اوصل بشاشه خارجيه من اللابتوب
 
