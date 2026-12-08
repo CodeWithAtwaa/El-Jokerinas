@@ -1,14 +1,25 @@
+/*
+___________________________________________________________________________________________________
+                                  بِسْمِ اللَّـهِ الرَّحْمَـ ٰنِ الرَّحِيمِ
+___________________________________________________________________________________________________
+   Author  Atwaa
+___________________________________________________________________________________________________
+   Time    : O(  )
+   Space   : O(  )
+___________________________________________________________________________________________________
+*/
+
 #include <bits/stdc++.h>
 using namespace std;
-
 // g++ -g -O0 temp.c++ -o temp
 // gdb ./temp
 // ctrl + shift + b
 // f5
 
-// ===================== MACROS ===================== //
 #define rep(i, x, n) for (int i = x; i < (int)(n); i++)
 #define all(vec) vec.begin(), vec.end()
+#define srtl(vec) sort(all(vec))
+#define revl(vec) reverse(all(vec))
 
 template <typename T>
 ostream &operator<<(ostream &os, vector<T> &v)
@@ -17,6 +28,7 @@ ostream &operator<<(ostream &os, vector<T> &v)
         os << i << ' ';
     return os;
 }
+
 template <typename T>
 istream &operator>>(istream &is, vector<T> &v)
 {
@@ -25,25 +37,34 @@ istream &operator>>(istream &is, vector<T> &v)
     return is;
 }
 
-#define str   \
-    string s; \
-    cin >> s;
+void dbg_out() { cerr << endl; }
+template <typename Head, typename... Tail>
+void dbg_out(Head H, Tail... T)
+{
+    cerr << ' ' << H;
+    dbg_out(T...);
+}
+#ifndef ONLINE_JUDGE
+#define dbg(...) cerr << '[' << __FILE__ << ':' << __LINE__ << "] (" << #__VA_ARGS__ << "):", dbg_out(__VA_ARGS__)
+#else
+#define dbg(...)
+#endif
 
-#define F first
-#define S second
-#define PB push_back
-#define MP make_pair
 #define ull unsigned long long
 #define ll long long
+#define int ll
 #define vi vector<ll>
-#define vvi vector<vi> A
-#define pri pair<int, int>
-#define prl pair<ll, ll>
+#define vvi vector<vi>
+
+// ==================
+// 2D array
+// vector<vector<int>> arr(rows, vector<int>(cols));
+// vvi arr(n, vi(m));
+// ==================
 
 #define ln "\n";
 #define no cout << "NO\n";
 #define yes cout << "YES\n";
-
 #define dd     \
     int n;     \
     cin >> n;  \
@@ -56,48 +77,52 @@ istream &operator>>(istream &is, vector<T> &v)
 
 const int MOD = 1e7;
 
-void Sokan_El_Leil()
+inline void Sokan_El_Leil()
 {
     int n;
     cin >> n;
     vi arr(n);
     cin >> arr;
 
-    int s = 0, d = 0, l = 0, r = n - 1;
-    bool turn = true;
+    int s = 0, d = 0;
+    int l = 0, r = n - 1;
+    bool t = true; // l
 
     while (l <= r)
     {
-        int take;
-        if (arr[l] > arr[r])
+        if (arr[l] >= arr[r])
         {
-            take = arr[l];
-            l++;
+            if (t)
+            {
+                s += arr[l++];
+            }
+            else
+            {
+                d += arr[l++];
+            }
         }
         else
         {
-            take = arr[r];
-            r--;
+            if (arr[r] > arr[l])
+            {
+                if (t)
+                {
+                    s += arr[r--];
+                }
+                else
+                {
+                    d += arr[r--];
+                }
+            }
         }
-        if (turn)
-        {
-            s += take;
-        }
-        else
-        {
-            d += take;
-        }
-
-        turn = !turn;
+        t = !t;
     }
-
     cout << s << " " << d << "\n";
 }
 
 int32_t main()
 {
     ios;
-
     int t = 1;
     // cin >> t;
     while (t--)
