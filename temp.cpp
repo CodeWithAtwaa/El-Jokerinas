@@ -18,8 +18,8 @@ using namespace std;
 
 #define rep(i, x, n) for (int i = x; i < (int)(n); i++)
 #define all(vec) vec.begin(), vec.end()
-#define srtl sort(all(vec))
-#define revl reverse(all(vec))
+#define srtl(vec) sort(all(vec))
+#define revl(vec) reverse(all(vec))
 
 template <typename T>
 ostream &operator<<(ostream &os, vector<T> &v) {
