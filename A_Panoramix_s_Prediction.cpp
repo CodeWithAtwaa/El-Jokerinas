@@ -114,20 +114,26 @@ inline void Sokan_El_Leil()
     //  FISRT SOLUTION
     // ================================
     
-    vi arr = allPrime();
+    // vi arr = allPrime();
     
-    for (int i = 0; i < arr.size(); i++)
-    {
-        if (arr[i] == n && arr[i + 1] == m)
-        {
-            yes;
-            return;
-        }
-    }
-    no
+    // for (int i = 0; i < arr.size(); i++)
+    // {
+    //     if (arr[i] == n && arr[i + 1] == m)
+    //     {
+    //         yes;
+    //         return;
+    //     }
+    // }
+    // no
+
     // ================================
-    //  FISRT SOLUTION
+    //  Second SOLUTION
     // ================================
+
+    int next = n +1 ;
+    while(!isPrime(next)) next++;
+    if(m == next) yes
+    else no
 }
 
 int32_t main()
